@@ -1,29 +1,37 @@
 <div align="center">
 
-# Ciao, sono Andrea Scagliarini! 👋
+<!-- BANNER ANIMATO -->
+![Header](https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:00d4ff,100:7c3aed&height=200&section=header&text=Andrea%20Scagliarini&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Junior%20Full%20Stack%20Developer&descAlignY=58&descSize=20&descColor=00d4ff)
 
-### 🚀 Junior Full Stack Developer | Trani (BT), Italy
+<!-- TYPING ANIMATION -->
+[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&pause=1000&color=00D4FF&center=true&vCenter=true&width=600&lines=Full+Stack+Developer+%F0%9F%9A%80;React+%7C+Laravel+%7C+Node.js+%7C+Spring+Boot;Always+learning%2C+always+building...;From+Trani%2C+Italy+%F0%9F%87%AE%F0%9F%87%B9)](https://git.io/typing-svg)
+
+<br>
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/andrea-scagliarini-webdeveloper/)
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:andrea.scagliarini1@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/andrea-scagliarini)
+[![Portfolio](https://img.shields.io/badge/Portfolio-7c3aed?style=for-the-badge&logo=vercel&logoColor=white)](#)
+
+![Profile Views](https://komarev.com/ghpvc/?username=andrea-scagliarini&color=00d4ff&style=for-the-badge&label=PROFILE+VIEWS)
 
 </div>
 
 ---
 
-## 👨‍💻 Su di me
+## 🧑‍💻 About Me
 
-Sono un **Junior Full Stack Developer** con una solida base in sviluppo web e una forte passione per la creazione di interfacce utente accattivanti e la gestione di infrastrutture back-end complesse.
-
-Ho sviluppato nel tempo la capacità di risolvere i problemi in modo efficiente, con un approccio metodico alla scrittura del codice e una comprovata capacità di adattamento a nuovi framework e tecnologie.
-
-Provengo da un background in economia e gestione aziendale, che mi conferisce una visione completa dei processi di business e una grande attenzione ai dettagli.
-
-- 📍 Trani (BT), Italy
-- 💼 Attualmente: **Web Developer Full Stack Freelance** *(Maggio 2025 – presente)*
-- 🌱 Sempre alla ricerca di nuove tecnologie da imparare
-- ⚡ Hobbies: motori, lettura, cinema, tennis, running, scherma
+```typescript
+const andrea: Developer = {
+  location:   "Trani (BT), Italy 🇮🇹",
+  role:       "Junior Full Stack Developer",
+  status:     "Freelance · Open to opportunities",
+  languages:  ["IT 🇮🇹", "EN 🇬🇧", "FR 🇫🇷", "ES 🇪🇸"],
+  hobbies:    ["🏎️ Motori", "📚 Lettura", "🎬 Cinema",
+               "🎾 Tennis", "🏃 Running", "🤺 Scherma"],
+  funFact:    "Da Economista a Full Stack Dev 💡"
+};
+```
 
 ---
 
@@ -52,7 +60,7 @@ Provengo da un background in economia e gestione aziendale, che mi conferisce un
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
 
-### 🔧 Tools
+### 🔧 Tools & Design
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
@@ -60,46 +68,69 @@ Provengo da un background in economia e gestione aziendale, che mi conferisce un
 
 ---
 
-## 📌 Progetti in Evidenza
-
-| Progetto | Descrizione | Tech |
-|----------|-------------|------|
-| [Presto.it](https://github.com/andrea-scagliarini/Presto.it2) | Sito di annunci con DOM dinamico | HTML, CSS, Bootstrap, JS |
-| [Presto.it Laravel](https://github.com/andrea-scagliarini/presto.it_laravel) | Sito di annunci full stack | Laravel 10, PHP, Bootstrap |
-
----
-
 ## 📊 GitHub Stats
 
 <div align="center">
 
-![Andrea's GitHub Stats](https://github-readme-stats.vercel.app/api?username=andrea-scagliarini&show_icons=true&theme=tokyonight&hide_border=true)
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=andrea-scagliarini&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=00d4ff&icon_color=7c3aed" />
+<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=andrea-scagliarini&theme=tokyonight&hide_border=true&background=0d1117&ring=00d4ff&fire=7c3aed&currStreakLabel=00d4ff" />
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=andrea-scagliarini&layout=compact&theme=tokyonight&hide_border=true)
-
-![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=andrea-scagliarini&theme=tokyonight&hide_border=true)
+<img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=andrea-scagliarini&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=00d4ff" />
 
 </div>
 
 ---
 
-## 🎓 Formazione & Certificazioni
+## 🏆 Trofei GitHub
 
-- 🎯 **2025** – Corso Full Stack Java + React
-- 📊 **2025** – Corso Data Analyst @ Aulab S.r.l.
-- 🤖 **2025** – Corso AI Generativa @ Aulab S.r.l.
-- 📱 **2025** – Corso Digital Marketing @ GeeksForGeeks
-- 💻 **2024** – Corso Full Stack Developer @ Aulab S.r.l.
-- 🏛️ **2009** – Laurea in Economia e Commercio, Università degli Studi di Bari
+<div align="center">
 
----
+[![trophy](https://github-profile-trophy.vercel.app/?username=andrea-scagliarini&theme=darkhub&no-frame=true&no-bg=true&margin-w=10&column=7)](https://github.com/ryo-ma/github-profile-trophy)
 
-## 🌍 Lingue
-
-🇮🇹 Italiano – Madrelingua &nbsp;|&nbsp; 🇬🇧 Inglese – Buono &nbsp;|&nbsp; 🇫🇷 Francese – Buono &nbsp;|&nbsp; 🇪🇸 Spagnolo – Buono
+</div>
 
 ---
 
+## 📈 Grafico Contribuzioni
+
+<div align="center">
+
+![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=andrea-scagliarini&bg_color=0d1117&color=00d4ff&line=7c3aed&point=ffffff&area=true&hide_border=true)
+
+</div>
+
+---
+
+## 📌 Progetti in Evidenza
+
+<div align="center">
+
+[![Presto.it](https://github-readme-stats.vercel.app/api/pin/?username=andrea-scagliarini&repo=Presto.it2&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=00d4ff&icon_color=7c3aed)](https://github.com/andrea-scagliarini/Presto.it2)
+[![Presto.it Laravel](https://github-readme-stats.vercel.app/api/pin/?username=andrea-scagliarini&repo=presto.it_laravel&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=00d4ff&icon_color=7c3aed)](https://github.com/andrea-scagliarini/presto.it_laravel)
+
+</div>
+
+---
+
+## 🎓 Formazione
+
+<div align="center">
+
+| 📅 Anno | 🏫 Istituto | 📜 Corso |
+|--------|------------|---------|
+| 2025 | Aulab S.r.l. | Full Stack Java + React |
+| 2025 | Aulab S.r.l. | Data Analyst |
+| 2025 | Aulab S.r.l. | AI Generativa |
+| 2025 | GeeksForGeeks | Digital Marketing |
+| 2024 | Aulab S.r.l. | Full Stack Developer |
+| 2009 | Univ. Bari Aldo Moro | Laurea Economia e Commercio |
+
+</div>
+
+---
+
+<!-- FOOTER ANIMATO -->
+![Footer](https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:00d4ff,100:0d1117&height=120&section=footer)
 <div align="center">
 
 *"Il codice è poesia — ogni riga racconta una storia."*
