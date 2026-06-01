@@ -24,7 +24,7 @@
 ```typescript
 const andrea: Developer = {
   location:   "Trani (BT), Italy 🇮🇹",
-  role:       "Junior Full Stack Developer",
+  role:       "Full Stack Developer",
   status:     "Freelance · Open to opportunities",
   languages:  ["IT 🇮🇹", "EN 🇬🇧", "FR 🇫🇷", "ES 🇪🇸"],
   hobbies:    ["🏎️ Motori", "📚 Lettura", "🎬 Cinema",
