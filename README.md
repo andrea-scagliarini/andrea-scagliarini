@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- BANNER ANIMATO -->
-![Header](https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:00d4ff,100:7c3aed&height=200&section=header&text=Andrea%20Scagliarini&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Junior%20Full%20Stack%20Developer&descAlignY=58&descSize=20&descColor=00d4ff)
+![Header](https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:00d4ff,100:7c3aed&height=200&section=header&text=Andrea%20Scagliarini&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=%20Full%20Stack%20Developer&descAlignY=58&descSize=20&descColor=00d4ff)
 
 <!-- TYPING ANIMATION -->
 [![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&pause=1000&color=00D4FF&center=true&vCenter=true&width=600&lines=Full+Stack+Developer+%F0%9F%9A%80;React+%7C+Laravel+%7C+Node.js+%7C+Spring+Boot;Always+learning%2C+always+building...;From+Trani%2C+Italy+%F0%9F%87%AE%F0%9F%87%B9)](https://git.io/typing-svg)
