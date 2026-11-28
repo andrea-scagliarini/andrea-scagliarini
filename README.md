@@ -39,19 +39,11 @@ Sviluppatore full stack con un percorso che parte da **economia, contabilità e 
 | **Dati** | MySQL · phpMyAdmin |
 | **Strumenti** | Git · GitHub · VS Code · Figma · Linux |
 
-## Progetti selezionati
+## Progetto in evidenza
 
 ### [In cucina con Andrea](https://github.com/andrea-scagliarini/in-cucina-con-andrea)
-Blog di cucina pugliese: API in Node.js con SQLite e frontend SPA con timer e modalità cucina, senza dipendenze.
+Blog di cucina pugliese: API in Node.js con SQLite e frontend SPA con timer e modalità cucina, senza dipendenze npm obbligatorie.
 `Node.js` `SQLite` `Vanilla JS` `PWA`
-
-### [Presto.it · Laravel](https://github.com/andrea-scagliarini/presto.it_laravel)
-Piattaforma di annunci con autenticazione, gestione completa degli annunci e interfaccia responsive.
-`Laravel 10` `PHP` `MySQL` `Bootstrap`
-
-### [Presto.it · Front end](https://github.com/andrea-scagliarini/Presto.it2)
-Versione front end della piattaforma, con contenuti dinamici tramite manipolazione del DOM.
-`HTML` `CSS` `JavaScript` `Bootstrap`
 
 ## Formazione
 
