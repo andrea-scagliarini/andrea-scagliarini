@@ -35,7 +35,8 @@ Sviluppatore full stack con un percorso che parte da **economia, contabilità e 
 |---|---|
 | **Linguaggi** | TypeScript · JavaScript · PHP · Python · Java · Delphi · Visual Basic |
 | **Front end** | React · Vue.js · Angular · Svelte · Tailwind CSS · Bootstrap |
-| **Back end** | Laravel · Node.js · Express.js · Spring Boot |
+| **Back end** | Laravel · Node.js · Express.js · Spring Boot · FastAPI |
+| **AI e LLM** | LangChain · ChromaDB |
 | **Dati** | MySQL · phpMyAdmin |
 | **Strumenti** | Git · GitHub · VS Code · Figma · Linux |
 
