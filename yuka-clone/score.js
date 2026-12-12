@@ -57,7 +57,63 @@
     return { id: 'bad', label: 'Scadente' };
   }
 
+
+  // ---------- Cosmetici (analisi INCI) ----------
+  // [regex su nome INCI minuscolo, rischio, nota]. Elenco indicativo scritto a mano, non una fonte regolatoria.
+  const COSMETIC_RULES = [
+    [/formaldehyde|quaternium-15|dmdm hydantoin|imidazolidinyl urea|diazolidinyl urea|bronopol|2-bromo-2-nitropropane/, 'high', 'Rilascia formaldeide (allergizzante, cancerogeno)'],
+    [/methylisothiazolinone|methylchloroisothiazolinone|benzisothiazolinone|octylisothiazolinone/, 'high', 'Forte allergizzante da contatto'],
+    [/triclosan|triclocarban/, 'high', 'Interferente endocrino, antibiotico-resistenza'],
+    [/\bbha\b|butylated hydroxyanisole/, 'high', 'Possibile interferente endocrino'],
+    [/oxybenzone|benzophenone-3|octocrylene|homosalate|4-methylbenzylidene camphor|octinoxate|ethylhexyl methoxycinnamate/, 'high', 'Filtro UV sospetto interferente endocrino'],
+    [/propylparaben|butylparaben|isopropylparaben|isobutylparaben|benzylparaben/, 'high', 'Parabene a catena lunga: interferente endocrino'],
+    [/butylphenyl methylpropional|lilial|hydroxyisohexyl 3-cyclohexene carboxaldehyde|lyral|hicc/, 'high', 'Fragranza allergizzante / tossica per la riproduzione'],
+    [/phthalate|\bdbp\b|\bdehp\b/, 'high', 'Ftalato: interferente endocrino'],
+    [/hydroquinone|resorcinol|toluene|\bci 7\d{4}\b|p-phenylenediamine|coal tar|thimerosal|mercury|lead acetate/, 'high', 'Sostanza irritante, allergizzante o tossica'],
+    [/\bpeg-\d+.*\b(?:ether|castor)|ppg-\d+/, 'mod', 'Derivato etossilato: possibili impurità (diossano)'],
+    [/methylparaben|ethylparaben/, 'mod', 'Parabene a catena corta: possibile allergizzante'],
+    [/phenoxyethanol/, 'mod', 'Conservante irritante a dosi elevate'],
+    [/sodium lauryl sulfate|sodium laureth sulfate|ammonium lauryl sulfate/, 'mod', 'Tensioattivo irritante'],
+    [/^parfum$|^fragrance$|^aroma$/, 'mod', 'Fragranza: miscela non dichiarata, possibile allergizzante'],
+    [/limonene|linalool|citronellol|geraniol|citral|eugenol|coumarin|cinnamal|benzyl salicylate|benzyl alcohol|farnesol|hexyl cinnamal|amyl cinnamal/, 'mod', 'Allergene delle fragranze'],
+    [/\bbht\b|butylated hydroxytoluene/, 'mod', 'Antiossidante sospetto allergizzante'],
+    [/diethanolamine|triethanolamine|cocamide dea|\bdea\b|\btea\b/, 'mod', 'Possibile formazione di nitrosammine'],
+    [/alcohol denat|^alcohol$/, 'mod', 'Alcol seccante e irritante'],
+    [/polyethylene|polypropylene|acrylates copolymer|nylon-12|\bptfe\b|carbomer/, 'mod', 'Polimero sintetico / possibile microplastica'],
+    [/disodium edta|tetrasodium edta|\bedta\b/, 'mod', 'Chelante poco biodegradabile'],
+    [/\bci \d{5}\b/, 'mod', 'Colorante sintetico'],
+    [/propylene glycol|butylene glycol|dimethicone|cyclopentasiloxane|cyclohexasiloxane/, 'low', 'Rischio limitato (silicone o glicole)'],
+    [/mineral oil|paraffinum liquidum|petrolatum/, 'low', 'Derivato del petrolio: poco biodegradabile'],
+  ];
+
+  function classifyIngredient(name) {
+    const n = name.toLowerCase().trim();
+    for (const [re, risk, note] of COSMETIC_RULES) if (re.test(n)) return { name: name.trim(), risk, note };
+    return { name: name.trim(), risk: 'none', note: '' };
+  }
+
+  function parseInci(p) {
+    const txt = p.ingredients_text || p.ingredients_text_en || p.ingredients_text_it || '';
+    let list = txt.split(/[,;·•]|\s{2,}/).map(x => x.replace(/\(.*?\)/g, ' ').replace(/[*_.]/g, '').replace(/\s+/g, ' ').trim()).filter(x => x && x.length < 60);
+    if (!list.length && p.ingredients_tags) list = p.ingredients_tags.map(t => t.replace(/^[a-z]{2}:/, '').replace(/-/g, ' '));
+    return list;
+  }
+
+  function evaluateCosmetic(p) {
+    const list = parseInci(p);
+    if (!list.length) return { cosmetic: true, score: null, rating: rating(null), ingredients: [], noData: true };
+    const seen = new Set();
+    const ingredients = list.map(classifyIngredient).filter(i => !seen.has(i.name.toLowerCase()) && seen.add(i.name.toLowerCase()));
+    const nHigh = ingredients.filter(i => i.risk === 'high').length;
+    const nMod = ingredients.filter(i => i.risk === 'mod').length;
+    const nLow = ingredients.filter(i => i.risk === 'low').length;
+    const score = nHigh ? Math.max(0, 45 - 15 * (nHigh - 1) - 2 * nMod)
+      : Math.max(30, 100 - 10 * nMod - 2 * nLow);
+    return { cosmetic: true, score, rating: rating(score), ingredients, nHigh, nMod, nLow };
+  }
+
   function evaluate(p) {
+    if (p.__beauty) return evaluateCosmetic(p);
     const nut = nutritionScore(p);
     const addTags = p.additives_tags || [];
     const additives = addTags.map(t => ({ code: t.replace(/^[a-z]{2}:/, '').toUpperCase(), risk: additiveRisk(t) }));
@@ -68,7 +124,6 @@
     const labels = (p.labels_tags || []).join(' ');
     const organic = /(^|\s)en:(organic|eu-organic)(\s|$)/.test(labels) || /organic|biologic/.test(labels);
 
-    if (nut == null && p.__beauty) return { score: null, rating: rating(null), nut, additives, addScore, organic, criteria: [], noteNoData: true };
     let score;
     if (nut == null) score = null;
     else score = Math.round(nut * 0.6 + addScore * 0.3 + (organic ? 100 : 0) * 0.1);
@@ -87,6 +142,6 @@
   }
   function num(v) { v = Number(v); return isNaN(v) ? null : v; }
 
-  const api = { evaluate, rating, additiveRisk, nutritionScore };
+  const api = { evaluate, evaluateCosmetic, rating, additiveRisk, nutritionScore };
   if (typeof module !== 'undefined') module.exports = api; else root.Score = api;
 })(typeof window !== 'undefined' ? window : globalThis);

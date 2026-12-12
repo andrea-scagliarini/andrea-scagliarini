@@ -96,6 +96,7 @@ function renderProduct(p, save) {
   const hist = store.get('history', []);
   if (save) { const entry = { code: p.code, name: p.product_name || 'Prodotto senza nome', brand: p.brands || '', img: p.image_front_small_url || '', score: e.score, t: Date.now() }; store.set('history', [entry, ...hist.filter(h => h.code !== p.code)].slice(0, 100)); }
   updateFav();
+  if (e.cosmetic) return renderCosmetic(p, e, cls, img);
   let html = `<div class="card ${cls}"><div class="hero">${img ? `<img src="${esc(img)}" alt="">` : ''}<div><h2>${esc(p.product_name || 'Prodotto senza nome')}</h2><p>${esc(p.brands || '')} ${p.quantity ? '· ' + esc(p.quantity) : ''}</p>
     <div class="big"><span class="dot" style="width:18px;height:18px"></span><span class="n">${e.score ?? '–'}</span><span>${e.score != null ? '/100 · ' : ''}${e.rating.label}</span></div></div></div>
     ${e.score != null ? `<div class="bar"><i style="width:${e.score}%"></i></div>` : ''}</div>`;
@@ -119,6 +120,20 @@ function renderProduct(p, save) {
   show('product');
   if (e.score != null) loadAlternatives(p, e.score);
   else $('#alts').innerHTML = '<small>Non disponibili.</small>';
+}
+function renderCosmetic(p, e, cls, img) {
+  let html = `<div class="card ${cls}"><div class="hero">${img ? `<img src="${esc(img)}" alt="">` : ''}<div><h2>${esc(p.product_name || 'Prodotto senza nome')}</h2><p>${esc(p.brands || '')} ${p.quantity ? '· ' + esc(p.quantity) : ''}</p>
+    <div class="big"><span class="dot" style="width:18px;height:18px"></span><span class="n">${e.score ?? '–'}</span><span>${e.score != null ? '/100 · ' : ''}${e.rating.label}</span></div></div></div>${e.score != null ? `<div class="bar"><i style="width:${e.score}%"></i></div>` : ''}</div>`;
+  if (e.noData) html += '<div class="card"><p>Lista ingredienti (INCI) non disponibile per questo prodotto: impossibile calcolare il punteggio.</p></div>';
+  else {
+    const groups = [['high', 'Rischio elevato', 'c-bad'], ['mod', 'Rischio moderato', 'c-med'], ['low', 'Rischio limitato', 'c-good']];
+    groups.forEach(([k, t, c]) => { const l = e.ingredients.filter(i => i.risk === k); if (l.length) html += `<div class="card"><h3>${t} (${l.length})</h3>${l.map(i => `<div class="crit ${c}"><span class="dot"></span><div class="t"><b>${esc(i.name)}</b><small>${esc(i.note)}</small></div></div>`).join('')}</div>`; });
+    const ok = e.ingredients.filter(i => i.risk === 'none');
+    if (ok.length) html += `<div class="card"><h3>Nessun rischio noto (${ok.length})</h3><small>${ok.map(i => esc(i.name)).join(', ')}</small></div>`;
+  }
+  html += '<p class="note">Analisi indicativa degli ingredienti (INCI) con un elenco compilato a mano: non è un parere medico o regolatorio. Dati: Open Beauty Facts (ODbL). Progetto didattico non affiliato a Yuka.</p>';
+  $('#product').innerHTML = html;
+  show('product');
 }
 function scoreLine(label, w, v, id) {
   return `<div class="crit c-${id}"><span class="dot"></span><div class="t"><b>${label} <small>(${w}%)</small></b><div class="bar"><i style="width:${v ?? 0}%"></i></div></div><div class="v">${v ?? '–'}/100</div></div>`;
@@ -162,9 +177,11 @@ $('#searchForm').onsubmit = async e => {
   e.preventDefault(); const q = $('#searchQ').value.trim(); if (!q) return;
   const ul = $('#searchList'); ul.innerHTML = '<li class="spin">Ricerca…</li>';
   try {
-    const j = await getJSON(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&fields=${FIELDS}`);
+    const qs = `search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=15&fields=${FIELDS}`;
+    const [f, b] = await Promise.all([getJSON(`${OFF}/cgi/search.pl?${qs}`).catch(() => ({})), getJSON(`${OBF}/cgi/search.pl?${qs}`).catch(() => ({}))]);
+    const j = { products: [...(f.products || []), ...(b.products || []).map(x => (x.__beauty = true, x))] };
     ul.innerHTML = '';
-    (j.products || []).filter(x => x.product_name).forEach(x => ul.appendChild(itemEl({ code: x.code, name: x.product_name, brand: x.brands, img: x.image_front_small_url, score: Score.evaluate(x).score }, x)));
+    j.products.filter(x => x.product_name).forEach(x => ul.appendChild(itemEl({ code: x.code, name: x.product_name, brand: x.brands, img: x.image_front_small_url, score: Score.evaluate(x).score }, x)));
     if (!ul.children.length) ul.innerHTML = '<li class="hint">Nessun risultato.</li>';
   } catch { ul.innerHTML = '<li class="hint">Errore di rete.</li>'; }
 };
