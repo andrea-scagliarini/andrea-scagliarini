@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1faa59">
+<title>Scansiona – clone di Yuka</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar"><h1 id="title">Scansiona</h1><button id="backBtn" hidden aria-label="Indietro">‹</button><button id="favBtn" hidden aria-label="Preferito">☆</button></header>
+
+<main>
+  <!-- SCAN -->
+  <section id="view-scan" class="view active">
+    <div class="scanner"><video id="video" playsinline muted></video><div class="frame"></div></div>
+    <p id="scanMsg" class="hint">Inquadra il codice a barre di un prodotto alimentare o cosmetico.</p>
+    <button id="camBtn" class="primary">📷 Attiva fotocamera</button>
+    <form id="manualForm" class="row">
+      <input id="manualCode" inputmode="numeric" pattern="[0-9]{6,14}" placeholder="Inserisci il codice a barre" aria-label="Codice a barre">
+      <button class="primary">Cerca</button>
+    </form>
+    <p class="hint small">Prova: 3017620422003 (Nutella) · 8000500310427 (Kinder)</p>
+  </section>
+
+  <!-- SEARCH -->
+  <section id="view-search" class="view">
+    <form id="searchForm" class="row"><input id="searchQ" placeholder="Cerca un prodotto per nome" aria-label="Cerca"><button class="primary">Cerca</button></form>
+    <ul id="searchList" class="list"></ul>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="view">
+    <ul id="historyList" class="list"></ul>
+    <p id="historyEmpty" class="hint" hidden>Nessun prodotto scansionato.</p>
+    <button id="clearHistory" class="link">Cancella cronologia</button>
+  </section>
+
+  <!-- FAVORITES -->
+  <section id="view-favs" class="view">
+    <ul id="favList" class="list"></ul>
+    <p id="favEmpty" class="hint" hidden>Nessun preferito. Tocca ☆ in un prodotto.</p>
+  </section>
+
+  <!-- PRODUCT -->
+  <section id="view-product" class="view"><div id="product"></div></section>
+</main>
+
+<nav id="tabs">
+  <button data-view="scan" class="on">📷<span>Scansiona</span></button>
+  <button data-view="search">🔎<span>Cerca</span></button>
+  <button data-view="history">🕘<span>Cronologia</span></button>
+  <button data-view="favs">⭐<span>Preferiti</span></button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
